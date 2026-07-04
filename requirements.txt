@@ -1,0 +1,7 @@
+ultralytics>=8.2.0
+opencv-python>=4.9.0
+streamlit>=1.35.0
+pandas>=2.2.0
+pyyaml>=6.0
+numpy>=1.26.0
+Pillow>=10.0.0

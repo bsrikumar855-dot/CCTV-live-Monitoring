@@ -1,0 +1,34 @@
+# ExamGuard tuning config
+# Tune these per exam hall (camera height/angle, desk spacing, room size, etc.)
+
+model:
+  weights: "yolov8n.pt"     # swap for your custom-trained model later, e.g. "models/examguard_v1.pt"
+  confidence: 0.35          # minimum detection confidence to consider a box at all
+  person_class_id: 0        # COCO class id for "person"
+  phone_class_id: 67        # COCO class id for "cell phone"
+
+rules:
+  # Flag if a phone is detected with confidence above this, near a tracked person
+  phone_confidence_threshold: 0.45
+
+  # Two people are "close" if the distance between box centers, normalized by
+  # average box width, is below this ratio. Lower = stricter (closer contact needed).
+  proximity_distance_ratio: 0.6
+
+  # How many consecutive seconds two people must stay "close" before it's flagged
+  # as suspicious (vs. just briefly leaning over to pick up a dropped pen).
+  proximity_duration_seconds: 4.0
+
+  # Cooldown: once a track ID has been flagged for an event type, don't flag it
+  # again for this many seconds (avoids spamming the log every frame).
+  event_cooldown_seconds: 15.0
+
+video:
+  # Resize frames to this width before running inference (speed vs. accuracy tradeoff)
+  frame_width: 960
+  # Process every Nth frame (1 = every frame). Raise this on slower hardware / CPU-only.
+  frame_skip: 1
+
+logging:
+  db_path: "logs/events.db"
+  snapshot_dir: "logs/snapshots"

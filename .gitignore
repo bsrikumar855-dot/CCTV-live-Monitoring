@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+models/*.pt
+logs/
+data/raw_frames/
+data/*.mp4
+*.db
+.DS_Store
